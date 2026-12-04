@@ -66,8 +66,19 @@ def check_services():
                 "http_status": response.status_code
             })
 
-        except requests.exceptions.RequestException:
-            # A failed connection or timeout should not stop other checks
+        except requests.exceptions.Timeout as error:
+            print(f"Timeout detected: {type(error).__name__}: {error}")
+
+            results.append({
+                "name": name,
+                "url": url,
+                "status": "unresponsive",
+                "http_status": None
+            })
+
+        except requests.exceptions.RequestException as error:
+            print(f"Connection error: {type(error).__name__}: {error}")
+
             results.append({
                 "name": name,
                 "url": url,
